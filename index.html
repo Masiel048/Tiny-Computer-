@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1e90ff">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+<title>Tiny House Person+ Deluxe</title>
+</head>
+<body>
+<header class="app-header">
+  <div class="title">🧑‍🦱 Tiny House Person+ Deluxe</div>
+  <div class="status"><span id="clock">--:--</span> • <span id="day">Tag 1</span> • <span id="weather">Wetter: —</span></div>
+</header>
+
+<main class="app-main">
+  <section class="house" aria-label="Haus">
+    <div class="grid">
+      <!-- 2 Etagen × 4 Räume + Balkon -->
+      <div class="cell room bath" data-room="bath"></div>
+      <div class="cell room kitchen" data-room="kitchen"></div>
+      <div class="cell room living" data-room="living"></div>
+      <div class="cell room office" data-room="office"></div>
+      <div class="cell room hall" data-room="hall"></div>
+      <div class="cell room bedroom" data-room="bedroom"></div>
+      <div class="cell room garden" data-room="garden"></div>
+      <div class="cell room balcony" data-room="balcony"></div>
+      <div id="sprite" class="sprite"></div>
+      <div id="dog" class="sprite dog"></div>
+      <div id="recordplayer" class="obj rp"></div>
+      <div id="computer" class="obj pc"></div>
+      <div id="mailbox" class="obj mailbox"></div>
+      <div id="phone" class="obj phone"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="personality" id="personality">Persönlichkeit: —</div>
+    <div class="needs">
+      <div><label>Hunger</label><progress id="need-hunger" max="100" value="30"></progress></div>
+      <div><label>Müde</label><progress id="need-energy" max="100" value="40"></progress></div>
+      <div><label>Spaß</label><progress id="need-fun" max="100" value="40"></progress></div>
+      <div><label>Sozial</label><progress id="need-social" max="100" value="40"></progress></div>
+      <div><label>Hygiene</label><progress id="need-hygiene" max="100" value="20"></progress></div>
+    </div>
+
+    <div class="controls">
+      <button class="btn" data-action="feed">🍲 Füttern</button>
+      <button class="btn" data-action="chat">💬 Chatten</button>
+      <button class="btn" data-action="music">🎶 Musik</button>
+      <button class="btn" data-action="nap">🛌 Schlafen</button>
+      <button class="btn" data-action="shower">🚿 Duschen</button>
+      <button class="btn" data-action="walkdog">🐕 Gassi</button>
+      <button class="btn" data-action="computer">🖥️ Computer</button>
+      <button class="btn" data-action="balcony">🌿 Balkon</button>
+      <button class="btn" data-action="openmail">📬 Post</button>
+    </div>
+
+    <details class="details">
+      <summary>⚙️ Einstellungen</summary>
+      <div class="settings">
+        <label>Geschwindigkeit <input id="speed" type="range" min="0.5" max="3" step="0.1" value="1"></label>
+        <label><input id="mute" type="checkbox"> Ton aus</label>
+        <label>Grafik-Skalierung <input id="scale" type="range" min="2" max="6" step="1" value="4"></label>
+        <div class="row">
+          <button id="save" class="btn small">💾 Speichern</button>
+          <button id="load" class="btn small">📂 Laden</button>
+          <button id="reset" class="btn small danger">♻️ Neu starten</button>
+        </div>
+      </div>
+    </details>
+
+    <div class="log" id="log" aria-live="polite"></div>
+
+    <form id="cmd-form" class="cmd" autocomplete="off">
+      <input id="cmd" placeholder='Befehl: "spiele musik", "arbeite", "geh balkon", "dusche", "füttern hund", ...'>
+      <button class="btn" type="submit">Senden</button>
+    </form>
+  </section>
+</main>
+
+<footer class="a2hs" id="a2hs" hidden>
+  <div>Für App-Feeling: <strong>Zum Home‑Bildschirm</strong> hinzufügen.</div>
+  <button id="hide-a2hs" class="btn small">OK</button>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
